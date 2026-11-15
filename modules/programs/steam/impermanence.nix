@@ -10,6 +10,7 @@
         ".local/share/Paradox Interactive"
         ".local/share/Terraria"
         ".paradoxlauncher"
+        ".config/Epic/EX"
       ];
       files = [
         ".steam/steam.token"
