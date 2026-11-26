@@ -77,6 +77,7 @@
             };
             qmlls.enable = true;
             ts_ls.enable = true;
+            cue.enable = true;
           };
         };
       };
