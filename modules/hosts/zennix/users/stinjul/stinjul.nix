@@ -58,12 +58,20 @@
           };
 
           home = {
-            packages = [
-              pkgs.winbox
-              pkgs.krita
-              pkgs.python3
-              # self'.packages.omp-sandbox
-            ];
+            packages =
+              let
+                # pkgsRocm = import pkgs.path {
+                #   localSystem = pkgs.stdenv.hostPlatform;
+                #   config.rocmSupport = true;
+                # };
+              in
+              [
+                pkgs.winbox
+                pkgs.krita
+                pkgs.python3
+                # pkgsRocm.comfyui
+                # self'.packages.omp-sandbox
+              ];
             persistence.main = {
               directories = [
                 "Work"
