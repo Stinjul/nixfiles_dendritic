@@ -2,55 +2,67 @@
 let
   localOptions = lib.mkOption {
     type = lib.types.listOf (
-      lib.types.submodule {
-        options = {
-          name = lib.mkOption {
-            type = lib.types.str;
-            example = "DP-1";
+      lib.types.submodule (
+        { config, ... }: {
+          options = {
+            name = lib.mkOption {
+              type = lib.types.str;
+              example = "DP-1";
+            };
+            primary = lib.mkOption {
+              type = lib.types.bool;
+              default = false;
+            };
+            width = lib.mkOption {
+              type = lib.types.int;
+              example = 1920;
+            };
+            height = lib.mkOption {
+              type = lib.types.int;
+              example = 1080;
+            };
+            refreshRate = lib.mkOption {
+              type = lib.types.int;
+              default = 60;
+            };
+            x = lib.mkOption {
+              type = lib.types.int;
+              default = 0;
+            };
+            y = lib.mkOption {
+              type = lib.types.int;
+              default = 0;
+            };
+            enabled = lib.mkOption {
+              type = lib.types.bool;
+              default = true;
+            };
+            rotate = lib.mkOption {
+              type = lib.types.enum [
+                0
+                90
+                180
+                270
+              ];
+              default = 0;
+            };
+            kmsRotation = lib.mkOption {
+              readOnly = true;
+              type = lib.types.enum [
+                "normal"
+                "left"
+                "upside-down"
+                "right"
+              ];
+            };
+            flipped = lib.mkOption {
+              type = lib.types.bool;
+              default = false;
+            };
           };
-          primary = lib.mkOption {
-            type = lib.types.bool;
-            default = false;
-          };
-          width = lib.mkOption {
-            type = lib.types.int;
-            example = 1920;
-          };
-          height = lib.mkOption {
-            type = lib.types.int;
-            example = 1080;
-          };
-          refreshRate = lib.mkOption {
-            type = lib.types.int;
-            default = 60;
-          };
-          x = lib.mkOption {
-            type = lib.types.int;
-            default = 0;
-          };
-          y = lib.mkOption {
-            type = lib.types.int;
-            default = 0;
-          };
-          enabled = lib.mkOption {
-            type = lib.types.bool;
-            default = true;
-          };
-          rotate = lib.mkOption {
-            type = lib.types.enum [
-              0
-              90
-              180
-              270
-            ];
-            default = 0;
-          };
-          flipped = lib.mkOption {
-            type = lib.types.bool;
-            default = false;
-          };
-        };
-      }
+          config.kmsRotation = kmsRotationMap.${toString config.rotate};
+        }
+      )
     );
     default = [ ];
   };
@@ -63,6 +75,13 @@ let
       message = "Exactly one monitor must be set to primary.";
     }
   ];
+
+  kmsRotationMap = {
+    "0" = "normal";
+    "90" = "left";
+    "180" = "upside-down";
+    "270" = "right";
+  };
 
 in
 {

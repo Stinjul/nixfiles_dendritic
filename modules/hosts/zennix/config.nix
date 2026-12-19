@@ -14,6 +14,7 @@
         tuigreet
         mullvad
         podman
+        kmscon
         inputs.nixos-hardware.nixosModules.common-cpu-amd
         inputs.nixos-hardware.nixosModules.common-gpu-amd
         inputs.nixos-hardware.nixosModules.common-pc-ssd
