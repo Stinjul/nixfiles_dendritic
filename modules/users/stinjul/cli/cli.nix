@@ -18,9 +18,9 @@
       imports = with inputs.self.modules.homeManager; [
         # fish
         # direnv
+        # htop
         starship
         yazi
-        htop
         kubectl
       ];
       home.packages = with pkgs; [
