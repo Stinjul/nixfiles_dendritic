@@ -24,6 +24,16 @@
           };
         };
         settings = {
+          configVersion = 52;
+
+          # We need a minimal dock config to prevent dms from generating the default so we can disable it
+          dockConfigs = [
+            {
+              enabled = false;
+              id = "dock";
+            }
+          ];
+
           fontFamily = "Iosevka";
           monoFontFamily = "IosevkaTerm Nerd Font Mono";
           currentThemeName = "dynamic";
